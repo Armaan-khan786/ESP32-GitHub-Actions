@@ -1,0 +1,18 @@
+name: ESP32 Flash via Self-Hosted Runner
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  flash-esp32:
+    runs-on: self-hosted
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Flash ESP32
+      run: |
+        python -m esptool --chip esp32 --port COM6 write-flash -z 0x0 artifact/uart_loopbackmergedwithboot.bin
